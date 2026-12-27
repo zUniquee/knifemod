@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "knifemod",
+  "version": "1.0.0",
+  "name": "Knife Mod",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "de.knifemod.KnifeMod"
+    ],
+    "client": [
+      "de.knifemod.KnifeClient"
+    ]
+  },
+  "mixins": [
+    "knifemod.mixins.json"
+  ],
+  "depends": {
+    "minecraft": "1.21.1",
+    "fabricloader": ">=0.16.0",
+    "fabric-api": "*",
+    "java": ">=21"
+  }
+}
