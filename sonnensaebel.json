@@ -1,1 +1,1 @@
-{"parent": "minecraft:item/handheld", "textures": {"layer0": "knifemod:item/sonnensaebel"}}
+{"model": {"type": "minecraft:model", "model": "knifemod:item/sonnensaebel"}}

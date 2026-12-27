@@ -24,7 +24,7 @@ public class KnifeScreen extends Screen {
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         super.render(context, mouseX, mouseY, delta);
-        context.drawCenteredTextWithShadow(textRenderer, title, width / 2, 20, 0xFFFFFF);
+        context.drawCenteredTextWithShadow(textRenderer, title, width / 2, 20, 0xFFFFFFFF);
         for (int i = 0; i < KnifeMod.KNIVES.size(); i++) {
             context.drawItem(new ItemStack(KnifeMod.KNIVES.get(i)), width / 2 - 92, 42 + i * 24);
         }

@@ -1,7 +1,7 @@
 {
   "key.knifemod.menu": "Messermenü öffnen",
   "key.knifemod.inspect": "Messer inspizieren",
-  "category.knifemod": "Knife Mod",
+  "key.category.knifemod.main": "Knife Mod",
   "item.knifemod.frostzahn": "Frostzahn",
   "item.knifemod.glutklinge": "Glutklinge",
   "item.knifemod.schattendorn": "Schattendorn",

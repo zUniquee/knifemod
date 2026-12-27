@@ -6,6 +6,8 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.item.*;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
+import net.minecraft.registry.RegistryKey;
+import net.minecraft.registry.RegistryKeys;
 import net.minecraft.util.Identifier;
 import java.util.ArrayList;
 import java.util.List;
@@ -16,9 +18,9 @@ public class KnifeMod implements ModInitializer {
     @Override
     public void onInitialize() {
         for (String id : new String[]{"frostzahn","glutklinge","schattendorn","smaragdsichel","sonnensaebel","neonstachel"}) {
-            Item knife = new SwordItem(ToolMaterials.IRON, new Item.Settings()
-                    .attributeModifiers(SwordItem.createAttributeModifiers(ToolMaterials.IRON, 3, -2.0f)));
-            KNIVES.add(Registry.register(Registries.ITEM, Identifier.of("knifemod", id), knife));
+            RegistryKey<Item> key = RegistryKey.of(RegistryKeys.ITEM, Identifier.of("knifemod", id));
+            Item knife = new Item(new Item.Settings().registryKey(key).sword(ToolMaterial.IRON, 3f, -2.0f));
+            KNIVES.add(Registry.register(Registries.ITEM, key, knife));
         }
         PayloadTypeRegistry.playC2S().register(GiveKnifePayload.ID, GiveKnifePayload.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(GiveKnifePayload.ID, (payload, context) -> {
