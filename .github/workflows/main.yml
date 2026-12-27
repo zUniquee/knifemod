@@ -5,11 +5,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: unzip -o knifemod-1.21.11.zip -d project
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '9.2.1' }
       - run: gradle build
+        working-directory: project
       - uses: actions/upload-artifact@v4
-        with: { name: knifemod, path: build/libs/*.jar }
-        
+        with: { name: knifemod, path: project/build/libs/*.jar }
